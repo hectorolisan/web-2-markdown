@@ -32,9 +32,9 @@ A web page cannot read another one, so the extension does it. There are two ways
 
 It works with the session of your browser, so it also reads pages behind a login. Until it is published in the Chrome Web Store:
 
-1. Download this repository: **Code** > **Download ZIP**, and unzip it.
+1. Download [`web-2-markdown.zip`](https://github.com/hectorolisan/web-2-markdown/releases/latest/download/web-2-markdown.zip) from the latest release and unzip it in its own folder.
 2. Open `chrome://extensions` (or `brave://extensions`, `edge://extensions`) and turn on **Developer mode**.
-3. Choose **Load unpacked** and select the `extension/` folder.
+3. Choose **Load unpacked** and select that folder. Do not delete it: Chrome loads the extension from there.
 4. Reload the web if it was open.
 
 | Permission      | Why                                                                                  |
@@ -42,7 +42,14 @@ It works with the session of your browser, so it also reads pages behind a login
 | `scripting`     | Read the content of the page you convert                                             |
 | Access to sites | Read any address you type. No page is read until you click **Convertir** or the icon |
 
-See the [privacy policy](https://hectorolisan.github.io/web-2-markdown/privacy.html). `pnpm extension` builds `web-2-markdown.zip` from the last commit, ready for the store.
+See the [privacy policy](https://hectorolisan.github.io/web-2-markdown/privacy.html).
+
+### Release a new version
+
+1. Raise `version` in `extension/manifest.json`, commit it to `main` and wait for CI.
+2. Push a tag with the same version: `git tag v1.0.1 && git push origin v1.0.1`.
+
+`release.yml` checks the tag and publishes `web-2-markdown.zip` as a GitHub Release. The same file is ready for the Chrome Web Store.
 
 ## Project Structure
 

@@ -1,0 +1,30 @@
+name: Release extension
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check that the tag matches the manifest
+        run: test "$TAG" = "v$(jq -r .version extension/manifest.json)"
+      - name: Check that CI passed on this commit
+        run: test "$(gh run list --workflow ci.yml --commit "$GITHUB_SHA" --status success --json databaseId --jq length)" -gt 0
+      # same command as "pnpm extension"
+      - run: git archive --format=zip --output=web-2-markdown.zip HEAD:extension
+      - run: gh release create "$TAG" web-2-markdown.zip --verify-tag --title "Extension $TAG" --generate-notes

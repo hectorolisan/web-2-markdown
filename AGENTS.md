@@ -18,7 +18,8 @@ Static site, no backend: Vite 8 + React 19 + TypeScript 7 + Tailwind CSS 4 + Def
 - `pnpm extension` — pack the committed `extension/` into `web-2-markdown.zip`
 
 `ci.yml` runs lint, format check, tests and build. `deploy.yml` publishes to GitHub Pages after a
-successful `CI` run on `main`.
+successful `CI` run on `main`. `release.yml` publishes the extension as a GitHub Release on a `v*` tag: the tag must
+match `version` in `extension/manifest.json` and CI must have passed on that commit.
 
 ## Architecture
 

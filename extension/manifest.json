@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "web-2-markdown",
+  "version": "1.0.0",
+  "description": "Convierte la página en Markdown limpio, listo para editar y descargar.",
+  "homepage_url": "https://hectorolisan.github.io/web-2-markdown/",
+  "minimum_chrome_version": "125",
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Convertir esta página en Markdown",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png" }
+  },
+  "permissions": ["scripting"],
+  "host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://hectorolisan.github.io/web-2-markdown/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}

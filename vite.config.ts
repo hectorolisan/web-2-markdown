@@ -45,6 +45,8 @@ function headTags(): Plugin {
 
 export default defineConfig({
   base,
+  // defuddle is one 720 kB chunk, loaded on demand
+  build: { chunkSizeWarningLimit: 800 },
   plugins: [react(), tailwindcss(), headTags()],
   test: { environment: 'jsdom' },
 })

@@ -12,8 +12,6 @@ Everything runs in the browser: a companion Chrome extension reads the page and 
 - **Vitest** — unit tests; **Oxlint** + **Prettier** — lint and format.
 - **pnpm** — package manager.
 
-> Live demo: https://hectorolisan.github.io/web-2-markdown/
-
 ![cover](./public/cover.webp)
 
 ## Features

@@ -38,9 +38,9 @@ export function Loading({ host, onCancel }: { host: string; onCancel: () => void
 }
 
 const STEPS = [
-  'Descarga la extensión desde GitHub',
+  'Descarga la extensión desde GitHub y descomprímela',
   'Abre chrome://extensions y activa Developer mode',
-  'Pulsa Load unpacked y elige la carpeta extension',
+  'Pulsa Load unpacked y elige la carpeta descomprimida',
   'Recarga esta página',
 ]
 
